@@ -32,3 +32,19 @@ export function getApplicationsForUser(userId) {
   return data;
 }
 
+export function getApplicationForEnterpriseUser(userId) {
+
+  let userInfo = getUserById(userId);
+  if (userInfo.role != "entreprise") return [];
+
+  const missions = getMissionForUserCompany(userId);
+  let mission_ids = [];
+
+  missions.forEach(mission => {
+    mission_ids.push(mission.id)
+  });
+
+  const data = applications.filter((f) => mission_ids.includes(f.missionId)) ?? [];
+  return data;
+}
+
