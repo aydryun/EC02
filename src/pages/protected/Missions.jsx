@@ -20,10 +20,12 @@ export default function Missions() {
       aria-label="Listes des missions"
     >
       <div>
+        { console.log(retreivedMissions) }
         {retreivedMissions.length == 0 ?
+
           (<p>Aucune Missions disponibles</p>)
           :
-          (<MissionTable mission={retreivedMissions} user={user} />)
+          (<MissionTable missions={retreivedMissions} user={user} />)
         }
       </div>
     </main>

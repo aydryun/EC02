@@ -6,10 +6,11 @@ export function MissionTable({missions , user}) {
 
   return (
     <table>
-      <thead className="thead-light">
+      <thead className="table table-bordered table-light">
         <tr>
           <th scope="col">Id de la mission</th>
           <th scope="col">Id de l'entreprise</th>
+          <th scope="col">Titre</th>
           <th scope="col">description</th>
           <th scope="col">Skills</th>
           <th scope="col">Durée</th>
