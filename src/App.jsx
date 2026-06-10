@@ -28,6 +28,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import Login from "./pages/Login.jsx";
+import { DashboardLayout } from "./components/layout/DashboardLayout.jsx";
+import Dashboard from "./pages/protected/dashboard.jsx";
+import RequireAuth from './components/layout/RequireAuth';
+import MyApplications from "./pages/protected/dashboard/MyApplications.jsx";
+import ReceivedApplications from './pages/protected/dashboard/ReceivedApplications';
 
 export default function App() {
   return (
@@ -40,7 +45,13 @@ export default function App() {
         <Route path="*" element={<Navigate to="/login" replace />} />
 
         {/* ── Ajoutez vos routes protégées ici ── */}
-        <Route path="/dashboard" element={<Login />} />
+        {/* <Route path="dashboard" element={<Dashboard />} /> */}
+        <Route element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="/my-applications" element={<MyApplications />} />
+          <Route path="/received-applications" element={<ReceivedApplications />} />
+          <Route path="*" element={<Navigate to="dashboard" replace />} />
+        </Route>
       </Routes>
     </AuthProvider>
   );
