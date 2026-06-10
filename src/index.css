@@ -1,0 +1,218 @@
+/* index.css – FreelanceConnect – EC02 – 
+Fichier fourni à titre de base. Peut être modifié librement. */
+
+/* ── Layout principal ── */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #E8EDF8;
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: white;
+  border-right: 1px solid #EEF2FF;
+  box-shadow: 2px 0 12px rgba(30, 58, 138, 0.05);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.app-main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  height: var(--header-height);
+  background-color: white;
+  border-bottom: 1px solid #EEF2FF;
+  box-shadow: 0 1px 8px rgba(30, 58, 138, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-8);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.app-content {
+  flex: 1;
+  padding: var(--spacing-8);
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Tablette : 748–1023px ── */
+@media (min-width: 748px) and (max-width: 1023px) {
+  .app-sidebar {
+    width: 64px;
+  }
+
+  .app-main {
+    margin-left: 64px;
+  }
+
+  .sidebar-label {
+    display: none;
+  }
+
+  .sidebar-logo-text {
+    display: none;
+  }
+}
+
+/* ── Mobile : < 748px ── */
+@media (max-width: 747px) {
+  .app-sidebar {
+    display: none;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-nav {
+    display: flex;
+  }
+
+  .app-content {
+    padding: var(--spacing-4);
+    padding-bottom: calc(var(--spacing-4) + 64px);
+  }
+}
+
+/* ── Navigation mobile ── */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border-top: 1px solid #EEF2FF;
+  box-shadow: 0 -2px 12px rgba(30, 58, 138, 0.06);
+  z-index: 100;
+  padding: var(--spacing-2) 0;
+}
+
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2);
+  color: #9CA3AF;
+  font-size: var(--font-size-xs);
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.mobile-nav-item.active,
+.mobile-nav-item:hover {
+  color: #1E3A8A;
+}
+
+/* ── Utilitaires ── */
+.card {
+  background-color: white;
+  border: 1px solid #EEF2FF;
+  border-radius: 16px;
+  padding: var(--spacing-6);
+  box-shadow: 0 2px 12px rgba(30, 58, 138, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(30, 58, 138, 0.10);
+  transform: translateY(-1px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: 10px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: #1E3A8A;
+  color: white;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: #1a3278;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+}
+
+.btn-secondary:hover {
+  background-color: #F9FAFB;
+  border-color: #D1D5DB;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #1E3A8A;
+  outline-offset: 2px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-16) var(--spacing-8);
+  color: #9CA3AF;
+}
+
+.empty-state p {
+  font-size: var(--font-size-lg);
+  margin-top: var(--spacing-4);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-6);
+}
+
+@media (max-width: 747px) {
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+}
