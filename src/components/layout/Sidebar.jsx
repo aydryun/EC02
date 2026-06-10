@@ -9,6 +9,7 @@ import "./Sidebar.css";
 const navFreelance = [
   { to: "/dashboard", label: "Tableau de bord", icon: IconDashboard },
   { to: "/my-applications", label: "Mes candidatures", icon: IconApplications },
+  { to: "/missions", label: "Missions", icon: IconApplications },
 ];
 
 const navEntreprise = [

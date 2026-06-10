@@ -53,7 +53,7 @@ export function ApplicationTable({applications, user}) {
   const role = user.role;
 
   return (
-    <table>
+    <table className="table table-bordered table-light">
       <ApplicationTableHead role={role} />
       <tbody>
         {/* {console.log("appli", applications)} */}

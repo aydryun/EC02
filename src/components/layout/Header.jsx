@@ -21,7 +21,7 @@ export function Header() {
   const initiale = (user?.displayName || "U")[0].toUpperCase();
 
   return (
-    <header className="app-header">
+    <header className="app-header navbar bg-light navbar-header">
       <h1 className="header-titre">{titre}</h1>
       <div className="header-user" aria-label="Utilisateur connecté">
         <span className="header-user-name">{user?.displayName || ""}</span>

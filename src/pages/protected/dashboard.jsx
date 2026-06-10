@@ -1,53 +1,63 @@
 import logo from "../../assets/logo.svg";
 import { useAuth } from "../../context/AuthContext.jsx";
-// import "../Login.css";
-import { DashboardLayout } from '../../components/layout/DashboardLayout.jsx';
+import "../../chart.css";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import { Doughnut } from "react-chartjs-2";
 
-const IconUser = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-  </svg>
-);
+ChartJS.register(ArcElement, Tooltip, Legend);
 
-const IconBuilding = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="3" y="9" width="18" height="13" rx="2" />
-    <path d="M3 9l9-6 9 6" />
-    <rect x="9" y="14" width="3" height="3" rx="0.5" />
-    <rect x="13" y="14" width="3" height="3" rx="0.5" />
-  </svg>
-);
 
 export default function Dashboard() {
-  const { login } = useAuth();
+  const { user, login } = useAuth();
+
+  const data = user.role == "freelance" ? {
+    labels: [
+      'En attentes',
+      'Refusés',
+      'Abandonnées',
+      'Validées',
+    ],
+    datasets: [{
+      label: 'Activité candidatures',
+      data: [300, 100, 17, 50],
+      backgroundColor: [
+        'rgb(255, 226, 73)',
+        'rgb(199, 51, 51)',
+        'rgb(176, 176, 176)',
+        'rgb(55, 184, 41)'
+      ],
+      hoverOffset: 10
+    }]
+  } : {
+    labels: [
+      'En attentes de votre validation',
+      'Refusés',
+      'Abandonnées par candidats',
+      'Validées',
+    ],
+    datasets: [{
+      label: 'Activité candidatures',
+      data: [100, 1000, 177, 50],
+      backgroundColor: [
+        'rgb(255, 226, 73)',
+        'rgb(199, 51, 51)',
+        'rgb(176, 176, 176)',
+        'rgb(55, 184, 41)'
+      ],
+      hoverOffset: 10
+    }]
+  }
 
   return (
     <main
       className="dashboard-page"
       aria-label="Dashboard FreelanceConnect"
     >
-      <div>
+      <div className="chart">
         <p>accueil dashboard</p>
+        <Doughnut data={data}/>
       </div>
+
     </main>
   );
 }

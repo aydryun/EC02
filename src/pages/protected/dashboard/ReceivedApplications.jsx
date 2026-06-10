@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getApplicationForEnterpriseUser } from "../../../api.js";
 import { useAuth } from "../../../context/AuthContext.jsx";
-import { ApplicationTable } from './../../../components/MissionTable';
+import { ApplicationTable } from './../../../components/ApplicationTable.jsx';
 
 export default function MyApplications() {
 
